@@ -304,21 +304,3 @@ ORDER BY p.prod_name DESC;
 - "Navicat"（配合 SQL 作业执行）
 
 此技能专门针对 Windows 环境下的 MySQL 8.0 版本优化，包含了大量实践经验和避坑指南。
-
-## 项目经验总结
-
-### 2026-03-25 完成的任务：
-1. ✅ 重置 MySQL root 密码为 123456
-2. ✅ 创建 test_db 数据库
-3. ✅ 执行作业二的五道 SQL 题目
-4. ✅ 整理项目文件夹结构
-5. ✅ 创建本地技能文件
-
-### 作业二 SQL 题目结果：
-- 题目 1：连接查询（等值连接和 INNER JOIN）
-- 题目 2：外连接查询（LEFT OUTER JOIN）
-- 题目 3：条件查询（LIKE + OR）
-- 题目 4：SQL 语句分析（UNION 查询）
-- 题目 5：创建视图（CustomersWithOrders）
-
-所有查询均已验证通过，密码已重置为 123456，MySQL 服务运行正常。

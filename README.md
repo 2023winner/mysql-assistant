@@ -48,19 +48,16 @@ cd <mysql-bin目录>
 #### 步骤 3：重置密码
 **MySQL 8.0 不再支持 `PASSWORD()` 函数，直接更新用户表：**
 ```sql
--- 使用预计算的密码哈希（密码为 '123456'）
+-- 使用预计算的密码哈希（请替换为您的密码）
 UPDATE mysql.user
-SET authentication_string='*6BB4837EB74329105EE4568DDA7DC67ED2CA2AD9',
+SET authentication_string='<your_password_hash>',
     password_expired='N'
 WHERE User='root';
 
 FLUSH PRIVILEGES;
 ```
 
-**常用密码哈希对照表：**
-- `123456` → `*6BB4837EB74329105EE4568DDA7DC67ED2CA2AD9`
-- `root` → `*81F5E21E35407D884A6CD4A731AEBFB6AF209E1B`
-- `password` → `*2470C0C06DEE42FD1618BB99005ADCA2EC9D1E19`
+**注意：** 请使用 MySQL 的 PASSWORD() 函数或在线工具生成密码哈希
 
 #### 步骤 4：正常重启 MySQL
 ```powershell
@@ -71,7 +68,7 @@ FLUSH PRIVILEGES;
 
 #### 步骤 5：验证新密码
 ```powershell
-.\mysql -u root -p123456 -e "SELECT '登录成功' AS status;"
+.\mysql -u root -p<your_password> -e "SELECT '登录成功' AS status;"
 ```
 
 ---
@@ -97,16 +94,16 @@ Get-Content <sql文件路径> | .\mysql -u root -p<密码> -D <数据库名>
 #### 完整的初始化流程示例
 ```powershell
 # 1. 创建数据库
-.\mysql -u root -p123456 -e "CREATE DATABASE IF NOT EXISTS test_db;"
+.\mysql -u root -p<your_password> -e "CREATE DATABASE IF NOT EXISTS test_db;"
 
 # 2. 执行建表脚本
-Get-Content ..\project\作业二\create.sql | .\mysql -u root -p123456
+Get-Content ..\project\作业二\create.sql | .\mysql -u root -p<your_password>
 
 # 3. 插入数据
-Get-Content ..\project\作业二\populate.sql | .\mysql -u root -p123456
+Get-Content ..\project\作业二\populate.sql | .\mysql -u root -p<your_password>
 
 # 4. 验证表结构
-.\mysql -u root -p123456 -D test_db -e "SHOW TABLES;"
+.\mysql -u root -p<your_password> -D test_db -e "SHOW TABLES;"
 ```
 
 ---
@@ -256,7 +253,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 cd E:\mysql-8.0.13-winx64\bin
 
 # 步骤 2：登录 MySQL
-.\mysql -u root -p123456
+.\mysql -u root -p<your_password>
 
 # 步骤 3：创建数据库
 CREATE DATABASE IF NOT EXISTS test_db;
